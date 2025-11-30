@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2Xml.MainPage"
+             Title="XML Аналізатор (Варіант 16)">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5" BackgroundColor="#f0f0f0" Padding="10">
+            <Button Text="📂 Відкрити XML файл" Clicked="OnPickFileClicked" BackgroundColor="#512BD4"/>
+            <Label x:Name="FilePathLabel" Text="Файл не обрано" FontSize="10" TextColor="Gray"/>
+
+            <Label Text="Метод аналізу (Strategy):" FontAttributes="Bold" Margin="0,5,0,0"/>
+            <RadioButton x:Name="RadioSax" Content="SAX API (XmlReader)" IsChecked="True"/>
+            <RadioButton x:Name="RadioDom" Content="DOM API (XmlDocument)"/>
+            <RadioButton x:Name="RadioLinq" Content="LINQ to XML"/>
+        </VerticalStackLayout>
+
+        <Frame Grid.Row="1" BorderColor="Gray" Padding="10">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Критерії пошуку:" FontAttributes="Bold"/>
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="5">
+                    <Entry x:Name="EntryName" Placeholder="Пошук за прізвищем..." Grid.Column="0"/>
+                    <Picker x:Name="PickerDegree" Title="Оберіть ступінь" Grid.Column="1"/>
+                </Grid>
+
+                <Picker x:Name="PickerFaculty" Title="Оберіть факультет (Динамічно)"/>
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,5,0,0">
+                    <Button Text="🔍 Знайти" Clicked="OnSearchClicked"/>
+                    <Button Text="🧹 Clear" Clicked="OnClearClicked" BackgroundColor="Orange"/>
+                    <Button Text="🌐 HTML" Clicked="OnHtmlClicked" BackgroundColor="Teal"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <CollectionView x:Name="ResultsList" Grid.Row="2">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="2*, 1.5*, 1.5*" Padding="5" BackgroundColor="LightGray">
+                    <Label Text="П.І.П." FontAttributes="Bold"/>
+                    <Label Text="Факультет" Grid.Column="1" FontAttributes="Bold"/>
+                    <Label Text="Ступінь" Grid.Column="2" FontAttributes="Bold"/>
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="2*, 1.5*, 1.5*" Padding="5">
+                        <Label Text="{Binding Name}"/>
+                        <Label Text="{Binding Faculty}" Grid.Column="1"/>
+                        <Label Text="{Binding Degree}" Grid.Column="2"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3" Text="❌ Вихід" Clicked="OnExitClicked" BackgroundColor="DarkRed"/>
+
+    </Grid>
+</ContentPage>
