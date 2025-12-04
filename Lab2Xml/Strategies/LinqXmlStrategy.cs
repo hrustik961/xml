@@ -23,7 +23,7 @@ namespace Lab2Xml.Strategies
                               (string.IsNullOrEmpty(criteria.Degree) || (scientist.Degree != null && scientist.Degree.Equals(criteria.Degree, StringComparison.OrdinalIgnoreCase)))
                         select scientist;
 
-            return query.ToList();
+            return query.ToList(); 
         }
     }
 }

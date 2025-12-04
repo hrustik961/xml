@@ -6,4 +6,4 @@ namespace Lab2Xml.Strategies
     {
         List<Scientist> Parse(string filePath, Scientist searchCriteria);
     }
-}
+} 

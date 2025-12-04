@@ -21,7 +21,7 @@
 		<Nullable>enable</Nullable>
 
 		<!-- Display name -->
-		<ApplicationTitle>Lab2Xml</ApplicationTitle>
+		<ApplicationTitle>Lab2Xml</ApplicationTitle> 
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.lab2xml</ApplicationId>

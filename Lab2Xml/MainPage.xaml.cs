@@ -13,7 +13,7 @@ namespace Lab2Xml
         public MainPage()
         {
             InitializeComponent();
-        }
+        } 
 
         private async void OnPickFileClicked(object sender, EventArgs e)
         {

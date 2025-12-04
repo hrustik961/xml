@@ -11,9 +11,9 @@ namespace Lab2Xml.Strategies
             var currentScientist = new Scientist();
             string currentProperty = "";
 
-            using (XmlReader reader = XmlReader.Create(filePath))
+            using (XmlReader reader = XmlReader.Create(filePath)) 
             {
-                while (reader.Read())
+                  while (reader.Read())
                 {
                     if (reader.NodeType == XmlNodeType.Element)
                     {

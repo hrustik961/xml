@@ -12,7 +12,7 @@
 
             <Label Text="Метод аналізу (Strategy):" FontAttributes="Bold" Margin="0,5,0,0"/>
             <RadioButton x:Name="RadioSax" Content="SAX API (XmlReader)" IsChecked="True"/>
-            <RadioButton x:Name="RadioDom" Content="DOM API (XmlDocument)"/>
+            <RadioButton x:Name="RadioDom" Content="DOM API (XmlDocument)"/> 
             <RadioButton x:Name="RadioLinq" Content="LINQ to XML"/>
         </VerticalStackLayout>
 

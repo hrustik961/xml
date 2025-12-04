@@ -14,7 +14,7 @@ namespace Lab2Xml.Strategies
             foreach (XmlNode node in doc.SelectNodes("//Scientist"))
             {
                 var s = new Scientist
-                {
+                { 
                     Name = node["Name"]?.InnerText,
                     Faculty = node["Faculty"]?.InnerText,
                     Department = node["Department"]?.InnerText,
